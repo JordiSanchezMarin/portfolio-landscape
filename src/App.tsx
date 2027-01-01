@@ -31,14 +31,6 @@ const lunarStars = [
   { x: 1450, y: 440, size: 0.45 },
 ] as const
 
-const profileInitials = profile.name
-  .split(' ')
-  .filter(Boolean)
-  .map((part) => part[0])
-  .join('')
-  .slice(0, 3)
-  .toUpperCase()
-
 function SectionIcon({ id }: { id: SectionId }) {
   const common = {
     viewBox: '0 0 24 24',
@@ -563,7 +555,11 @@ function App() {
 
         <header className="site-header">
           <div className="identity">
-            <span className="identity-mark">{profileInitials}</span>
+            <img
+              className="identity-mark"
+              src="/jordi-profile.png"
+              alt={`${profile.name} profile photo`}
+            />
             <span>
               <strong>{profile.name}</strong>
               <small>{profile.role}</small>
